@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rojas Auto Car | Venta de Vehículos</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #101010;
+    color: white;
+}
+
+/* MENU */
+
+header {
+    background: #080808;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    color: #d4af37;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #d4af37;
+}
+
+/* PORTADA */
+
+.inicio {
+    min-height: 480px;
+    background:
+    linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.7)),
+    url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1600");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.inicio h1 {
+    font-size: 48px;
+    color: #d4af37;
+    margin-bottom: 15px;
+}
+
+.inicio p {
+    font-size: 19px;
+    margin-bottom: 25px;
+}
+
+.boton {
+    background: #d4af37;
+    color: black;
+    padding: 14px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* TITULOS */
+
+.titulo {
+    text-align: center;
+    padding: 55px 15px 30px;
+}
+
+.titulo h2 {
+    color: #d4af37;
+    font-size: 32px;
+}
+
+.titulo p {
+    color: #ccc;
+    margin-top: 10px;
+}
+
+/* CATALOGO */
+
+.catalogo {
+    padding: 20px 8% 60px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.auto {
+    background: #202020;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+    border: 1px solid #333;
+}
+
+.auto:hover {
+    transform: translateY(-7px);
+    border-color: #d4af37;
+}
+
+.auto img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.info {
+    padding: 20px;
+}
+
+.info h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.info p {
+    color: #ccc;
+    margin-bottom: 10px;
+}
+
+.precio {
+    color: #d4af37;
+    font-size: 23px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.consultar {
+    display: block;
+    background: #25d366;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.consultar:hover {
+    background: #1da851;
+}
+
+/* NOSOTROS */
+
+.nosotros {
+    background: #1c1c1c;
+    padding: 60px 10%;
+    text-align: center;
+}
+
+.nosotros h2 {
+    color: #d4af37;
+    margin-bottom: 20px;
+    font-size: 30px;
+}
+
+.nosotros p {
+    color: #ccc;
+    line-height: 1.8;
+}
+
+/* CONTACTO */
+
+.contacto {
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.contacto h2 {
+    color: #d4af37;
+    margin-bottom: 20px;
+}
+
+/* PIE DE PAGINA */
+
+footer {
+    background: black;
+    text-align: center;
+    padding: 25px;
+    color: #aaa;
+}
+
+footer span {
+    color: #d4af37;
+}
+
+/* WHATSAPP FLOTANTE */
+
+.whatsapp {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #25d366;
+    color: white;
+    padding: 16px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 3px 10px #000;
+    z-index: 100;
+}
+
+/* COMPUTADORAS Y CELULARES */
+
+@media (max-width: 900px) {
+    .catalogo {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+
+    .inicio h1 {
+        font-size: 32px;
+    }
+
+    .catalogo {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU DE NAVEGACION -->
+
+<header>
+    <div class="logo">ROJAS AUTO CAR</div>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#vehiculos">Vehículos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+</header>
+
+<!-- PORTADA -->
+
+<section class="inicio" id="inicio">
+    <h1>ROJAS AUTO CAR</h1>
+
+    <p>Encuentra el vehículo que siempre has querido.</p>
+
+    <a href="#vehiculos" class="boton">
+        VER VEHÍCULOS
+    </a>
+</section>
+
+<!-- CATALOGO DE VEHICULOS -->
+
+<section id="vehiculos">
+
+    <div class="titulo">
+        <h2>NUESTRO CATÁLOGO</h2>
+        <p>Conoce nuestros vehículos disponibles</p>
+    </div>
+
+    <div class="catalogo">
+
+        <!-- VEHICULO 1 -->
+
+        <div class="auto">
+            <img src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800"
+            alt="Toyota Camry">
+
+            <div class="info">
+                <h3>Toyota Camry 2022</h3>
+                <p>Año: 2022</p>
+                <p>Transmisión: Automática</p>
+                <p>Combustible: Gasolina</p>
+
+                <div class="precio">RD$ 1,450,000</div>
+
+                <a class="consultar"
+                href="https://wa.me/18090000000?text=Hola,%20quiero%20informacion%20del%20Toyota%20Camry"
+                target="_blank">
+                    Consultar por WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <!-- VEHICULO 2 -->
+
+        <div class="auto">
+            <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800"
+            alt="Chevrolet Camaro">
+
+            <div class="info">
+                <h3>Chevrolet Camaro 2021</h3>
+                <p>Año: 2021</p>
+                <p>Transmisión: Automática</p>
+                <p>Combustible: Gasolina</p>
+
+                <div class="precio">RD$ 2,100,000</div>
+
+                <a class="consultar"
+                href="https://wa.me/18090000000?text=Hola,%20quiero%20informacion%20del%20Camaro"
+                target="_blank">
+                    Consultar por WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <!-- VEHICULO 3 -->
+
+        <div class="auto">
+            <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800"
+            alt="BMW">
+
+            <div class="info">
+                <h3>BMW Serie 3 2020</h3>
+                <p>Año: 2020</p>
+                <p>Transmisión: Automática</p>
+                <p>Combustible: Gasolina</p>
+
+                <div class="precio">RD$ 1,850,000</div>
+
+                <a class="consultar"
+                href="https://wa.me/18090000000?text=Hola,%20quiero%20informacion%20del%20BMW"
+                target="_blank">
+                    Consultar por WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <!-- VEHICULO 4 -->
+
+        <div class="auto">
+            <img src="https://images.unsplash.com/photo-1603386329225-868f9b1ee6c9?w=800"
+            alt="Mercedes Benz">
+
+            <div class="info">
+                <h3>Mercedes Benz</h3>
+                <p>Año: 2022</p>
+                <p>Transmisión: Automática</p>
+                <p>Combustible: Gasolina</p>
+
+                <div class="precio">RD$ 2,300,000</div>
+
+                <a class="consultar"
+                href="https://wa.me/18090000000?text=Hola,%20quiero%20informacion%20del%20Mercedes"
+                target="_blank">
+                    Consultar por WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <!-- VEHICULO 5 -->
+
+        <div class="auto">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800"
+            alt="Porsche">
+
+            <div class="info">
+                <h3>Porsche 911</h3>
+                <p>Año: 2021</p>
+                <p>Transmisión: Automática</p>
+                <p>Combustible: Gasolina</p>
+
+                <div class="precio">RD$ 3,500,000</div>
+
+                <a class="consultar"
+                href="https://wa.me/18090000000?text=Hola,%20quiero%20informacion%20del%20Porsche"
+                target="_blank">
+                    Consultar por WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <!-- VEHICULO 6 -->
+
+        <div class="auto">
+            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800"
+            alt="Vehículo deportivo">
+
+            <div class="info">
+                <h3>Vehículo deportivo</h3>
+                <p>Año: 2023</p>
+                <p>Transmisión: Automática</p>
+                <p>Combustible: Gasolina</p>
+
+                <div class="precio">RD$ 2,750,000</div>
+
+                <a class="consultar"
+                href="https://wa.me/18090000000?text=Hola,%20quiero%20informacion%20del%20vehiculo"
+                target="_blank">
+                    Consultar por WhatsApp
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- NOSOTROS -->
+
+<section class="nosotros" id="nosotros">
+
+    <h2>SOBRE NOSOTROS</h2>
+
+    <p>
+        En ROJAS AUTO CAR trabajamos para ofrecerte
+        vehículos de calidad y una excelente atención.
+        Nuestro objetivo es ayudarte a encontrar el
+        automóvil ideal para tus necesidades.
+    </p>
+
+</section>
+
+<!-- CONTACTO -->
+
+<section class="contacto" id="contacto">
+
+    <h2>CONTÁCTANOS</h2>
+
+    <p>¿Estás interesado en uno de nuestros vehículos?</p>
+
+    <br>
+
+    <a class="boton"
+    href="https://wa.me/18090000000"
+    target="_blank">
+        ESCRÍBENOS POR WHATSAPP
+    </a>
+
+</section>
+
+<!-- WHATSAPP FLOTANTE -->
+
+<a class="whatsapp"
+href="https://wa.me/18090000000"
+target="_blank">
+    WhatsApp
+</a>
+
+<!-- PIE DE PAGINA -->
+
+<footer>
+    <h3><span>ROJAS AUTO CAR</span></h3>
+    <p>Venta de vehículos nuevos y usados</p>
+    <p>© 2026 Todos los derechos reservados</p>
+</footer>
+
+</body>
+</html>
